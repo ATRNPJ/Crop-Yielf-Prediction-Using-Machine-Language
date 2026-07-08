@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}About the Project — Tech Titans - Yield{% endblock %}
+
+{% block extra_style %}
+<style>
+  .about-hero {
+    padding: calc(var(--space-2xl) + 2rem) 0 var(--space-lg);
+    background: radial-gradient(ellipse 100% 60% at 50% -10%, var(--canopy-200) 0%, transparent 55%), var(--bg);
+  }
+  [data-theme="dark"] .about-hero {
+    background: radial-gradient(ellipse 100% 60% at 50% -10%, rgba(90, 157, 110, 0.16) 0%, transparent 55%), var(--bg);
+  }
+
+  /* --- Timeline --- */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--canopy-600), var(--gold));
+    opacity: 0.4;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: var(--space-lg);
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--canopy-600);
+  }
+
+  .timeline-item h4 {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    max-width: 60ch;
+  }
+
+  /* --- Model comparison table --- */
+  .model-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .model-table th, .model-table td {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .model-table th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .model-table td.deployed {
+    color: var(--canopy-700);
+    font-weight: 600;
+  }
+  [data-theme="dark"] .model-table td.deployed { color: var(--canopy-400); }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-elevated);
+    border: 1px solid var(--surface-border);
+  }
+
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .status-dot.deployed-dot { background: var(--canopy-600); }
+  .status-dot.best-dot { background: var(--gold); }
+
+  /* --- Dataset stats --- */
+  .dataset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  /* --- Developer section --- */
+  .dev-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .dev-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--canopy-600), var(--canopy-900));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wheat-300);
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+  }
+
+  .dev-info h4 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+  .dev-info p { color: var(--text-secondary); font-size: 0.88rem; }
+
+  @media (max-width: 720px) {
+    .dataset-grid { grid-template-columns: 1fr; }
+    .model-table { font-size: 0.82rem; }
+    .model-table th, .model-table td { padding: 0.65rem 0.5rem; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+  <section class="about-hero">
+    <div class="container">
+      <div class="eyebrow reveal">About the project</div>
+      <h1 class="reveal" style="font-size: clamp(2rem, 4vw, 2.8rem); max-width: 34ch;">A straight line from raw records to a yield estimate.</h1>
+      <p class="reveal" style="color: var(--text-secondary); max-width: 60ch; margin-top: 0.5rem;">
+        Tech Titans - Yield exists to answer one question — given a country, a crop and a season's climate figures, what yield can reasonably be expected? Here's how it was built.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ Timeline ============ -->
+  <section class="section" style="padding-top: var(--space-lg);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Project timeline</div>
+        <h2>How the system came together</h2>
+      </div>
+
+      <div class="timeline reveal-stagger">
+        <div class="timeline-item reveal">
+          <h4>Dataset collection</h4>
+          <p>Historical agricultural records gathered across countries, crops and years, covering rainfall, pesticide use, temperature and reported yield.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h4>Data cleaning</h4>
+          <p>Missing values, inconsistent country and crop labels, and outliers were resolved before anything touched a model.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h4>Exploratory data analysis</h4>
+          <p>Distributions and correlations between rainfall, temperature, pesticide use and yield were examined to understand what actually drives the outcome.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h4>Model training</h4>
+          <p>Country and crop were label-encoded, numerical features scaled, and three regression algorithms trained on the resulting dataset.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h4>Model comparison</h4>
+          <p>Linear Regression, KNN and Decision Tree were evaluated side by side on held-out data.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <h4>Deployment</h4>
+          <p>The trained model, label encoders and scaler were serialized with Pickle and wired into a Flask backend behind this interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ML workflow / model comparison ============ -->
+  <section class="section" style="background: var(--bg-elevated);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Machine learning</div>
+        <h2>Three models, one deployed</h2>
+        <p>Decision Tree scored highest in testing. KNN ships in production instead, chosen for how it balances accuracy with lookup speed.</p>
+      </div>
+
+      <div class="card glass reveal" style="padding: var(--space-sm) var(--space-md); overflow-x: auto;">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linear Regression</td>
+              <td>Baseline regression</td>
+              <td><span class="status-pill"><span class="status-dot"></span>Benchmarked</span></td>
+            </tr>
+            <tr>
+              <td>Decision Tree Regression</td>
+              <td>Non-linear, rule-based</td>
+              <td><span class="status-pill"><span class="status-dot best-dot"></span>Best test score</span></td>
+            </tr>
+            <tr>
+              <td class="deployed">K-Nearest Neighbors (KNN)</td>
+              <td>Instance-based</td>
+              <td><span class="status-pill"><span class="status-dot deployed-dot"></span>Deployed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Dataset info ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Dataset</div>
+        <h2>What the model learned from</h2>
+      </div>
+
+      <div class="dataset-grid reveal-stagger">
+        <div class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>
+          </div>
+          <h3>Multi-country coverage</h3>
+          <p>Records span a wide range of countries, so the model has seen different climates and farming conditions.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4.5 7-11a7 7 0 0 0-14 0c0 6.5 7 11 7 11z"/><path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+          </div>
+          <h3>Multiple crop types</h3>
+          <p>Staple and cash crops are represented, each with enough history to model separately from the others.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <h3>Multi-year history</h3>
+          <p>Yearly records let the model account for gradual shifts in yield rather than treating every season as identical.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Objective + developer ============ -->
+  <section class="section" style="background: var(--bg-elevated);">
+    <div class="container">
+      <div class="grid-2 reveal-stagger">
+        <div class="card reveal" style="padding: var(--space-lg);">
+          <div class="eyebrow">Objective</div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.6rem;">Why this exists</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">
+            To turn six measurable field conditions into a usable yield estimate — giving growers and planners a number to work from before a season starts, instead of after it ends.
+          </p>
+        </div>
+
+        <div class="card reveal dev-card">
+          <div class="dev-avatar">AY</div>
+          <div class="dev-info">
+            <h4>Built and maintained by the project author</h4>
+            <p>Designed, trained and deployed end-to-end — from dataset to Flask backend to this interface.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Ready to see it in action?</h2>
+        <p>Run a prediction with your own field data in under a minute.</p>
+        <a href="{{ url_for('predict') }}" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          Start Predicting
+        </a>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

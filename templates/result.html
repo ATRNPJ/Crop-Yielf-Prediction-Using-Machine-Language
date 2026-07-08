@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result — Tech Titans - Yield{% endblock %}
+
+{% block head %}
+<style>
+  .result-hero {
+    padding: calc(var(--space-2xl) + 2rem) 0 var(--space-2xl);
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse 100% 60% at 50% -10%, var(--canopy-200) 0%, transparent 55%), var(--bg);
+  }
+  [data-theme="dark"] .result-hero {
+    background: radial-gradient(ellipse 100% 60% at 50% -10%, rgba(90, 157, 110, 0.16) 0%, transparent 55%), var(--bg);
+  }
+
+  .result-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--canopy-600), var(--canopy-900));
+    color: var(--paper-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-sm);
+  }
+  .success-icon svg { width: 26px; height: 26px; }
+
+  .result-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1.5rem;
+    margin-top: var(--space-md);
+  }
+
+  .result-input-item {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed var(--surface-border);
+    padding-bottom: 0.4rem;
+  }
+
+  .result-input-item span:last-child {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .result-card{
+
+padding:55px;
+
+text-align:center;
+
+border-radius:28px;
+
+}
+
+.success-badge{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:10px 20px;
+
+background:#e9fff1;
+
+color:#23964d;
+
+border-radius:40px;
+
+font-weight:600;
+
+margin-bottom:30px;
+
+}
+
+[data-theme="dark"] .success-badge{
+
+background:#163524;
+
+color:#7dffab;
+
+}
+
+.result-title{
+
+font-size:2rem;
+
+margin-bottom:25px;
+
+}
+
+.prediction-number{
+
+font-size:4.2rem;
+
+font-weight:800;
+
+color:var(--accent);
+
+line-height:1;
+
+margin-bottom:12px;
+
+}
+
+.prediction-number span{
+
+display:block;
+
+font-size:18px;
+
+font-weight:500;
+
+margin-top:10px;
+
+color:var(--text-secondary);
+
+}
+
+.result-divider{
+
+height:1px;
+
+background:rgba(150,150,150,.2);
+
+margin:35px 0;
+
+}
+
+.result-stats{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:25px;
+
+text-align:left;
+
+}
+
+.result-item{
+
+padding:18px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.45);
+
+}
+
+[data-theme="dark"] .result-item{
+
+background:rgba(255,255,255,.05);
+
+}
+
+.result-item label{
+
+display:block;
+
+font-size:13px;
+
+color:var(--text-secondary);
+
+margin-bottom:8px;
+
+}
+
+.result-item strong{
+
+font-size:17px;
+
+}
+
+@media(max-width:700px){
+
+.result-stats{
+
+grid-template-columns:1fr;
+
+}
+
+.prediction-number{
+
+font-size:3rem;
+
+}
+
+}
+
+  /* --- Gauge card --- */
+  .gauge-card {
+    padding: var(--space-lg);
+    text-align: center;
+    position: relative;
+  }
+
+  .gauge-wrap {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto var(--space-md);
+  }
+
+  .gauge-wrap svg { width: 100%; height: 100%; }
+
+  .gauge-track {
+    fill: none;
+    stroke: var(--surface-border);
+    stroke-width: 10;
+  }
+
+  .gauge-fill {
+
+    stroke-dasharray: 691;
+    stroke-dashoffset: 691;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    transition: stroke-dashoffset 1.6s var(--ease-out);
+  }
+
+  .gauge-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+
+  .gauge-value {
+    font-family: var(--font-mono);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 600;
+    color: var(--accent-strong);
+  }
+
+  .gauge-unit {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .gauge-label {
+    font-size: 0.78rem;
+    color: var(--soil);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 960px) {
+    .result-layout { grid-template-columns: 1fr; }
+    .gauge-wrap { width: 220px; height: 220px; }
+  }
+
+  @media (max-width: 480px) {
+    .result-inputs { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+  <section class="result-hero">
+    <div class="container">
+      <div class="result-layout">
+
+        <div class="reveal">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div class="eyebrow">Prediction complete</div>
+          <h1 style="font-size: clamp(2rem, 4vw, 2.7rem); max-width: 26ch;">Here's your estimated yield.</h1>
+          <p style="color: var(--text-secondary); max-width: 48ch; margin-top: 0.5rem;">
+            Based on the conditions submitted, the KNN model projects the following yield in hectograms per hectare.
+          </p>
+
+          {% if country or crop or year %}
+          <div class="result-inputs">
+            {% if country %}<div class="result-input-item"><span>Country</span><span>{{ country }}</span></div>{% endif %}
+            {% if crop %}<div class="result-input-item"><span>Crop</span><span>{{ crop }}</span></div>{% endif %}
+            {% if year %}<div class="result-input-item"><span>Year</span><span>{{ year }}</span></div>{% endif %}
+            {% if avg_temp %}<div class="result-input-item"><span>Avg. temperature</span><span>{{ avg_temp }}&deg;C</span></div>{% endif %}
+            {% if average_rain_fall_mm_per_year %}<div class="result-input-item"><span>Rainfall</span><span>{{ average_rain_fall_mm_per_year }} mm/yr</span></div>{% endif %}
+            {% if pesticides_tonnes %}<div class="result-input-item"><span>Pesticides</span><span>{{ pesticides_tonnes }} t</span></div>{% endif %}
+          </div>
+          {% endif %}
+
+          <div class="hero-actions" style="margin-top: var(--space-lg);">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Predict Again
+            </a>
+            <a href="{{ url_for('home') }}" class="btn btn-ghost">Back to home</a>
+          </div>
+        </div>
+
+  <div class="card glass reveal result-card">
+
+    <div class="success-badge">
+        <i class="fas fa-check-circle"></i>
+        Prediction Successful
+    </div>
+
+    <h3 class="result-title">
+        Estimated Crop Yield
+    </h3>
+
+    <div class="prediction-number">
+
+        {{ prediction|round(2) }}
+
+        <span>hg/ha</span>
+
+    </div>
+
+    <div class="result-divider"></div>
+
+    <div class="result-stats">
+
+        <div class="result-item">
+            <label>Model Used</label>
+            <strong>KNN Regression</strong>
+        </div>
+
+        <div class="result-item">
+            <label>Status</label>
+            <strong style="color:#2fb65f;">Success</strong>
+        </div>
+
+        <div class="result-item">
+            <label>Features</label>
+            <strong>6 Inputs</strong>
+        </div>
+
+        <div class="result-item">
+            <label>Pipeline</label>
+            <strong>Scaled + Encoded</strong>
+        </div>
+
+    </div>
+
+</div>
+
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const valueEl = document.getElementById('yieldValue');
+    const fillEl = document.getElementById('gaugeFill');
+    if (!valueEl) return;
+
+    const target = parseFloat(valueEl.dataset.target) || 0;
+    const circumference = 691; // 2 * PI * r (r=110)
+    const capped = Math.min(target / 100000, 1); // visual fill only, not a true scale
+    const offset = circumference - capped * circumference;
+
+    requestAnimationFrame(() => {
+      fillEl.style.strokeDashoffset = offset;
+    });
+
+    const duration = 1400;
+    const start = performance.now();
+
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      valueEl.textContent = Math.round(target * eased).toLocaleString();
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+{% endblock %}
