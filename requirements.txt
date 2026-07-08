@@ -1,1 +1,14 @@
+Flask
 gunicorn
+numpy
+pandas
+scikit-learn
+scipy
+joblib
+threadpoolctl
+Werkzeug
+Jinja2
+MarkupSafe
+itsdangerous
+click
+blinker
